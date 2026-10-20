@@ -1,3 +1,7 @@
+*, *::before, *::after { 
+	box-sizing: border-box; 
+}
+
 :root {
 	--bg-color: #f0f8ff;
 	--primary-color: #0077b6;
@@ -314,8 +318,9 @@ footer a:hover {
 
 .save-controls {
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: center;
-	gap: 15px;
+	gap: 10px;
 	margin-top: 20px;
 }
 
@@ -457,6 +462,7 @@ html {
 }
 
 .dialog-content {
+	box-sizing: border-box;
 	background: white;
 	padding: 30px;
 	border-radius: 12px;
@@ -524,4 +530,67 @@ html {
 
 .dialog-btn.secondary:hover {
 	background-color: #ccc;
+}
+
+@media (max-width: 600px) {
+	body {
+		padding: 10px;
+	}
+
+	header img {
+		width: 35%;
+		max-width: 220px;
+	}
+
+	.save-controls {
+		gap: 8px;
+	}
+
+	#export-btn, .import-btn, #share-btn, #help-btn, #about-btn {
+		padding: 8px 12px;
+		font-size: 0.85em;
+		flex: 1 1 calc(50% - 8px);
+		max-width: 160px;
+		text-align: center;
+	}
+
+	.tabs {
+		gap: 10px;
+	}
+
+	.tab-btn {
+		flex: 1;
+		padding: 10px;
+		font-size: 0.95em;
+	}
+
+	.dialog-content {
+		padding: 20px 15px;
+		width: 92%;
+		max-height: 80vh;
+	}
+
+	.dialog-content h3 {
+		font-size: 1.25em;
+	}
+
+	#dialog-message {
+		font-size: 0.95em;
+	}
+
+	.dialog-buttons {
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.dialog-btn {
+		flex: 1;
+		min-width: 100px;
+	}
+
+	.close-modal {
+		top: 15px;
+		right: 20px;
+		font-size: 40px;
+	}
 }

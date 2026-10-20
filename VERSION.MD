@@ -3,6 +3,13 @@ Code utilisé :
 [=] : Modification
 [-] : Retrait
 
+
+Version 2.2 - 21/10/2026
+[=] Optimisation de la responsiveness
+[=] Correction de texte
+[=] Images 26 et 27 sur Sirena qui n'apparaissaient pas
+[-] Listes des épisodes spécifiques pour certaine pièces au niveau des maps (redondant avec l'affichage dans le suivi et non à jour du changement d'ordre)
+
 Version 2.1 - 06/10/2026
 [=] Pièces bleues Plage Sirena qui ne s'affichaient pas
 

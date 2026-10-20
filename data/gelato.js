@@ -4,7 +4,7 @@ const gelatoCoins = {
 	zoneName: "Gelato-les-Flots",
 	folder: "gelato",
 	mapImage: "map.jpg",
-	mapText: "Meilleur épisode pour les pièces bleues : 4<br>Pièces 22 et 29 uniquement dans l'épisode 6",
+	mapText: "Meilleur épisode pour les pièces bleues : 4",
 	coins: [
 		{
 			id: "gelato-01",

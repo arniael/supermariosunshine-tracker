@@ -4,7 +4,7 @@ const pinnaCoins = {
 	zoneName: "Parc Pinna",
 	folder: "pinna",
 	mapImage: "map.jpg",
-	mapText: "Meilleur épisode pour les pièces bleues : 6<br>Les pièces indisponible dans le 6 sont dans le 2",
+	mapText: "Meilleur épisode pour les pièces bleues : 6",
 	coins: [
 		{
 			id: "pinna-01",
@@ -129,7 +129,7 @@ const pinnaCoins = {
 		{
 			id: "pinna-25",
 			episode: "Tous (sauf 2 et 4)",
-			description: "Sur une plateforme en bois située au-dessus de la cage verte où se trouve la Pièce Bleue 17. Cette pièce bleue est accessible immédiatement après avoir sauté sur le Bateau Pirate pour obtenir la Pièce Bleue 20."
+			description: "Sur une plateforme en bois située au-dessus de la cage verte."
 		},
 		{
 			id: "pinna-26",
@@ -155,7 +155,7 @@ const pinnaCoins = {
 		{
 			id: "pinna-30",
 			episode: "6 avec Yoshi",
-			description: "Utilisez Yoshi pour manger un papillon bleu sous le palmier sur une petite plateforme de sable à côté de la piscine (près de l'endroit où la pièce bleue 14 a été obtenue)."
+			description: "Utilisez Yoshi pour manger un papillon bleu sous le palmier sur une petite plateforme de sable à côté de la piscine."
 		},
 	]
 };

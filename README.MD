@@ -25,9 +25,9 @@ Clonez ce dépôt, téléchargez les fichiers ou récupérez juste la dernière 
 
 Ouvrez simplement index.html dans votre navigateur préféré (une fois les fichiers dézippés). Aucun serveur n'est requis, tout tourne en local.
 
-Virustotal de la dernière release : [Rapport VirusTotal de la 2.1](https://www.virustotal.com/gui/file/82ef12cf90ce5b3589cf7c2598c2efe2b55a732dd5d3a63f55894a99996d39b9)
+Virustotal de la dernière release : [Rapport VirusTotal de la 2.2](https://www.virustotal.com/gui/file/002e1c0ac1d094de918fd5da45ced9fab6138bfa1c8ae12fe91b53fa3921de7f)
 
-Checksum de la release 2.1 : 82EF12CF90CE5B3589CF7C2598C2EFE2B55A732DD5D3A63F55894A99996D39B9
+Checksum de la release 2.2 : 002E1C0AC1D094DE918FD5DA45CED9FAB6138BFA1C8AE12FE91B53FA3921DE7F
 
 ---
 

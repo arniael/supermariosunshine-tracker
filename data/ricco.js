@@ -4,7 +4,7 @@ const riccoCoins = {
 	zoneName: "Port Ricco",
 	folder: "ricco",
 	mapImage: "map.jpg",
-	mapText: "Meilleur épisode pour les pièces bleues : 8<br>Pièces 1, 2 et 4 disponible uniquement dans l'épisode 1<br>Pièce 6 disponible uniquement dans l'épisode 2",
+	mapText: "Meilleur épisode pour les pièces bleues : 8",
 	coins: [
 		{
 			id: "ricco-01",

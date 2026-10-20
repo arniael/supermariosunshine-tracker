@@ -4,7 +4,7 @@ const sirenaCoins = {
     zoneName: "Plage Sirena",
     folder: "sirena",
     mapImage: "map.jpg",
-    mapText: "Meilleur épisode pour les pièces bleues : 7<br>5 pour les pièces 12, 13 et 14<br>6 pour les pièces 7, 8, 9 et 10",
+    mapText: "Meilleur épisode pour les pièces bleues : 7",
     coins: [
 		{
             id: "sirena-01",
@@ -38,12 +38,12 @@ const sirenaCoins = {
         },
 		{
             id: "sirena-07",
-            episode: "1 à 6",
+            episode: "1 et 6",
             description: "Récompense pour avoir sauvé un Noki de la boue électrique."
         },
 		{
             id: "sirena-08",
-            episode: "1 à 6",
+            episode: "1 et 6",
             description: "Récompense pour avoir sauvé un Noki de la boue électrique."
         },
         {
@@ -132,12 +132,12 @@ const sirenaCoins = {
             description: "Effacer un M dans le labyrinthe des conduits."
         },
         {
-            id: "sirena-26/",
+            id: "sirena-26",
             episode: "7 et 8",
             description: "Effacer le triangle du premier étage. La pièce bleue apparaît au deuxième étage"
         },
         {
-            id: "sirena-27/",
+            id: "sirena-27",
             episode: "7 et 8",
             description: "Effacer le triangle du deuxième étage. La pièce bleue apparaît au premier étage."
         },

@@ -4,7 +4,7 @@ const piantaCoins = {
 	zoneName: "Village Pianta",
 	folder: "pianta",
 	mapImage: "map.jpg",
-	mapText: "Meilleur épisode pour les pièces bleues : 6<br>Pièces 13, 14, 16, 17 et 18 dans l'épisode 3<br>Pièces 13, 14, 19, 20 et 21 dans l'épisode 5<br>Pièce 30 dans l'épisode 8",
+	mapText: "Meilleur épisode pour les pièces bleues : 6",
 	coins: [
 		{
 			id: "pianta-01",
