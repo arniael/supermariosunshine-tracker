@@ -2,98 +2,229 @@
 <html lang="fr">
 <head>
 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<title>Super Mario Sunshine Tracker</title>
-	<meta name="description" content="Tracker interactif pour Super Mario Sunshine pour suivre sa progression, trouver les pièces bleues et les soleils facilement !" />
-	<meta name="keywords" content="Super Mario Sunshine, tracker, pièces bleues, soleils, guide, 100%, logbook, complétion" />
-	<meta name="robots" content="index, follow" />
-	<link rel="stylesheet" href="style.css">
+	<meta name="description" content="Tracker interactif pour Super Mario Sunshine pour suivre sa progression, trouver les pièces bleues et les soleils facilement ! / Interactive Super Mario Sunshine tracker for blue coins and Shines.">
+	<meta name="keywords" content="Super Mario Sunshine, tracker, pièces bleues, soleils, blue coins, shines, guide, 100%, logbook, complétion">
+	<meta name="robots" content="index, follow">
+	<meta name="theme-color" content="#0077b6" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#0d1b2a" media="(prefers-color-scheme: dark)">
+	<link rel="canonical" href="https://sunshine-tracker.arniael.eu/">
+	<link rel="manifest" href="manifest.webmanifest">
 	<link rel="icon" type="image/png" href="images/favicon.png">
-	<meta property="og:type" content="website" />
-	<meta property="og:title" content="Super Mario Sunshine Tracker - Pièces Bleues et Soleils" />
-	<meta property="og:description" content="Le tracker interactif pour suivre la progression à 100% sur Super Mario Sunshine." />
-	<meta property="og:url" content="https://sunshine-tracker.arniael.eu/" />
-	<meta property="og:image" content="https://sunshine-tracker.arniael.eu/images/og.png" />
+	<link rel="apple-touch-icon" href="images/favicon.png">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-title" content="Sunshine Tracker">
+
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Super Mario Sunshine Tracker - Pièces Bleues et Soleils / Blue Coins and Shines">
+	<meta property="og:description" content="Le tracker interactif pour suivre la progression à 100% sur Super Mario Sunshine. / The interactive tracker for 100% completion in Super Mario Sunshine.">
+	<meta property="og:url" content="https://sunshine-tracker.arniael.eu/">
+	<meta property="og:image" content="https://sunshine-tracker.arniael.eu/images/og.png">
+	<meta name="twitter:card" content="summary_large_image">
+
+	<script>
+		try { var t = localStorage.getItem('sstTheme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+	</script>
+	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="pop.css">
 </head>
 <body>
-	<header>
-		<img src="images/logo.png" alt="Logo Super Mario Sunshine" width=25%>
-		<h2>Tracker de Progression</h2>
-		
-		<div class="global-progress-section">
-			<div class="progress-box">
-				<h3>Pièces Bleues</h3>
-				<div class="progress-container">
-					<div id="blue-progress-bar" class="progress-bar"></div>
-					<span id="blue-progress-text">0 / 240</span>
+	<a class="skip-link" href="#main" data-i18n="skip">Aller au contenu</a>
+	<header class="topbar">
+		<div class="topbar-inner">
+			<div class="brand">
+				<img src="images/favicon.png" alt="" width="34" height="34">
+				<span class="brand-title">Sunshine Tracker</span>
+			</div>
+
+			<div class="stats">
+				<div class="stat">
+					<div class="stat-head"><span class="stat-label" data-i18n="statBlue">🔵 Bleues</span><span class="stat-count" id="blue-progress-text">0 / 240</span></div>
+					<div class="bar" id="blue-bar-wrap" role="progressbar" data-i18n-attr="aria-label:barBlue" aria-label="Pièces bleues trouvées" aria-valuemin="0" aria-valuemax="240" aria-valuenow="0"><div class="bar-fill" id="blue-progress-bar"></div></div>
+				</div>
+				<div class="stat">
+					<div class="stat-head"><span class="stat-label" data-i18n="statShine">☀️ Soleils</span><span class="stat-count" id="shine-progress-text">0 / 120</span></div>
+					<div class="bar" id="shine-bar-wrap" role="progressbar" data-i18n-attr="aria-label:barShine" aria-label="Soleils trouvés" aria-valuemin="0" aria-valuemax="120" aria-valuenow="0"><div class="bar-fill sun" id="shine-progress-bar"></div></div>
 				</div>
 			</div>
-			
-			<div class="progress-box">
-				<h3>Soleils</h3>
-				<div class="progress-container">
-					<div id="shine-progress-bar" class="progress-bar shine-bar"></div>
-					<span id="shine-progress-text">0 / 120</span>
-				</div>
-			</div>
-		</div>
 
-		<div class="save-controls">
-			<button id="help-btn">❓ Aide</button>
-			<button id="share-btn">🔗 Partager</button>
-			<button id="export-btn">💾 Exporter</button>
-			<label for="import-file" class="import-btn">📂 Importer</label>
-			<input type="file" id="import-file" accept=".json" style="display: none;">
-			<button id="about-btn">ℹ️ À propos</button>
-		</div>
-
-		<div class="tabs">
-			<button class="tab-btn active" data-target="blue-tab">Pièces Bleues</button>
-			<button class="tab-btn" data-target="shine-tab">Soleils</button>
+			<button type="button" class="icon-btn help-icon" id="help-btn" data-i18n-attr="aria-label:help" aria-label="Aide">?</button>
+			<button type="button" class="icon-btn" id="menu-btn" data-i18n-attr="aria-label:openMenu" aria-label="Ouvrir le menu" aria-haspopup="dialog">☰</button>
 		</div>
 	</header>
-	
-	<main id="blue-tab" class="tab-content active"></main>
 
-	<main id="shine-tab" class="tab-content"></main>
+	<nav class="tabs" role="tablist" data-i18n-attr="aria-label:sections" aria-label="Sections">
+		<button type="button" role="tab" class="tab-btn" id="tab-blue" data-target="blue" aria-controls="blue-tab" aria-selected="true">
+			<span class="tab-ico" aria-hidden="true">🔵</span><span class="tab-label" data-i18n="tabBlue">Pièces bleues</span>
+		</button>
+		<button type="button" role="tab" class="tab-btn" id="tab-shine" data-target="shine" aria-controls="shine-tab" aria-selected="false">
+			<span class="tab-ico" aria-hidden="true">☀️</span><span class="tab-label" data-i18n="tabShine">Soleils</span>
+		</button>
+	</nav>
 
-	<div id="image-modal" class="modal">
-		<span class="close-modal">&times;</span>
-		<img id="modal-img" src="" alt="Image en grand">
+	<div class="container toolbar">
+		<label class="search">
+			<span class="sr-only" data-i18n="search">Rechercher</span>
+			<input type="search" id="search" data-i18n-attr="placeholder:searchPlaceholder" placeholder="Rechercher (ex : égouts, oiseau, N° 12…)" autocomplete="off" enterkeyhint="search">
+		</label>
+		<div class="filter" role="group" data-i18n-attr="aria-label:filterLabel" aria-label="Filtrer l'affichage">
+			<button type="button" class="chip" data-filter="all" aria-pressed="true" data-i18n="filterAll">Tous</button>
+			<button type="button" class="chip" data-filter="todo" aria-pressed="false" data-i18n="filterTodo">À trouver</button>
+			<button type="button" class="chip" data-filter="done" aria-pressed="false" data-i18n="filterDone">Trouvés</button>
+		</div>
 	</div>
-	
-	<div id="custom-dialog" class="modal">
+
+	<main id="main" class="container">
+		<noscript><p class="empty">Ce tracker a besoin de JavaScript pour fonctionner. / This tracker needs JavaScript to work.</p></noscript>
+		<section id="blue-tab" class="tab-panel" role="tabpanel" aria-labelledby="tab-blue"></section>
+		<section id="shine-tab" class="tab-panel" role="tabpanel" aria-labelledby="tab-shine" hidden></section>
+	</main>
+
+	<footer class="container site-footer" id="footer" data-i18n-html="footer">
+		<p>Made with ❤️ by <a href="https://github.com/arniael" target="_blank" rel="noopener">Arniael</a>
+		<br>Avec l'aide de Gemini 3.1 Pro</p>
+		<p>Code open source disponible sur <a href="https://github.com/arniael/supermariosunshine-tracker" target="_blank" rel="noopener">Github</a></p>
+		<p>Si vous souhaitez soutenir ce projet, vous pouvez le partager et, si le coeur vous en dit, <a href="https://ko-fi.com/arniael" target="_blank" rel="noopener">faire un don sur Ko-Fi</a>.</p>
+		<p class="sources"><u>Sources</u><br>
+		Images : <a href="https://mariopartylegacy.com/guides/super-mario-sunshine-blue-coins-and-walkthrough" target="_blank" rel="noopener">Mario Party Legacy</a></p>
+	</footer>
+
+	<button type="button" class="fab" id="next-btn" data-i18n-attr="aria-label:nextAria" aria-label="Aller au prochain élément à trouver">
+		<span aria-hidden="true">➜</span> <span data-i18n="next">Prochain</span>
+	</button>
+
+	<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+		<span id="toast-msg"></span>
+		<button type="button" id="toast-action" class="toast-btn" hidden></button>
+	</div>
+
+	<dialog id="menu" class="dialog sheet" aria-labelledby="menu-title">
 		<div class="dialog-content">
-			<h3 id="dialog-title">Titre</h3>
-			<div id="dialog-message">Message</div>
-			<div class="dialog-buttons">
-				<button id="dialog-cancel-btn" class="dialog-btn secondary">Annuler</button>
-				<button id="dialog-confirm-btn" class="dialog-btn primary">OK</button>
+			<div class="sheet-head">
+				<h2 id="menu-title" data-i18n="menu">Menu</h2>
+				<button type="button" class="icon-btn" id="menu-close" data-i18n-attr="aria-label:closeMenu" aria-label="Fermer le menu">✕</button>
+			</div>
+
+			<button type="button" class="menu-item progress-card" id="progress-btn">
+				<span class="pc-ico" aria-hidden="true">💾</span>
+				<span class="pc-text"><strong data-i18n="progress">Ma progression</strong><small id="menu-backup-status"></small></span>
+				<span class="pc-go" aria-hidden="true">›</span>
+			</button>
+
+			<h3 class="menu-sub" data-i18n="language">Langue</h3>
+			<div class="segmented two" role="group" data-i18n-attr="aria-label:language" aria-label="Langue">
+				<button type="button" data-lang-choice="fr" aria-pressed="false" lang="fr">🇫🇷 Français</button>
+				<button type="button" data-lang-choice="en" aria-pressed="false" lang="en">🇬🇧 English</button>
+			</div>
+
+			<h3 class="menu-sub" data-i18n="display">Affichage</h3>
+			<div class="segmented" role="group" data-i18n-attr="aria-label:theme" aria-label="Thème">
+				<button type="button" data-theme-choice="auto" aria-pressed="true" data-i18n="themeAuto">Auto</button>
+				<button type="button" data-theme-choice="light" aria-pressed="false" data-i18n="themeLight">☀️ Clair</button>
+				<button type="button" data-theme-choice="dark" aria-pressed="false" data-i18n="themeDark">🌙 Sombre</button>
+			</div>
+
+			<label class="switch-row" id="wake-row" hidden>
+				<span>
+					<strong data-i18n="wake">Garder l'écran allumé</strong>
+					<small data-i18n="wakeHint">Évite que le téléphone se verrouille pendant que tu joues.</small>
+				</span>
+				<input type="checkbox" id="wake-toggle" class="switch">
+			</label>
+
+			<div id="offline-row" class="offline-row" hidden>
+				<span>
+					<strong data-i18n="offline">Utilisation hors ligne</strong>
+					<small data-i18n="offlineHint">Télécharge toutes les images pour jouer sans connexion.</small>
+				</span>
+				<button type="button" class="btn" id="offline-btn" data-i18n="download">Télécharger</button>
+			</div>
+
+			<p class="version"><span id="version-label"></span> · <button type="button" class="text-btn" id="about-btn" data-i18n="about">À propos</button></p>
+
+			<div class="danger-zone">
+				<h3 class="menu-sub" data-i18n="dangerZone">Zone de danger</h3>
+				<button type="button" class="btn danger-outline" id="reset-btn" data-i18n="reset">🗑️ Tout effacer la progression</button>
 			</div>
 		</div>
-	</div>
+	</dialog>
 
-	<script src="data/delfino.js"></script>
-	<script src="data/bianco.js"></script>
-	<script src="data/ricco.js"></script>
-	<script src="data/gelato.js"></script>
-	<script src="data/pinna.js"></script>
-	<script src="data/sirena.js"></script>
-	<script src="data/noki.js"></script>
-	<script src="data/pianta.js"></script>
-	<script src="data/corona.js"></script>
-	<script src="data/shines.js"></script>
-	
-	<script src="app.js"></script>
-	<footer>
-		<p>Made with ❤️ by <a href="https://github.com/arniael" target="__blank">Arniael</a>
-		<br>Avec l'aide de Gemini 3.1 Pro</p>
-		<p>Code open source disponible sur <a href="https://github.com/arniael/supermariosunshine-tracker" target="__blank">Github</a></p>
-		<p>Si vous souhaitez soutenir ce projet, vous pouvez le partager et, si le coeur vous en dit, <a href="ko-fi.com/arniael" target="__blank">faire un don sur Ko-Fi</a>.</p>
-		<div class="sources">
-			<p><u>Sources</u><br>
-			Images : <a href="https://mariopartylegacy.com/guides/super-mario-sunshine-blue-coins-and-walkthrough" target="__blank">Mario Party Legacy</a></p>
+	<dialog id="progress" class="dialog sheet" aria-labelledby="progress-title">
+		<div class="dialog-content">
+			<div class="sheet-head">
+				<h2 id="progress-title" data-i18n="progress">Ma progression</h2>
+				<button type="button" class="icon-btn" id="progress-close" data-i18n-attr="aria-label:close" aria-label="Fermer">✕</button>
+			</div>
+
+			<div class="segmented two" role="tablist">
+				<button type="button" role="tab" id="ptab-save" data-ptab="save" aria-selected="true" data-i18n="tabSave">💾 Sauvegarder</button>
+				<button type="button" role="tab" id="ptab-restore" data-ptab="restore" aria-selected="false" data-i18n="tabRestore">📥 Restaurer</button>
+			</div>
+
+			<section id="ppanel-save" role="tabpanel" aria-labelledby="ptab-save">
+				<p class="backup-status" id="backup-status"></p>
+				<div class="qr-box" id="qr-box">
+					<div class="qr" id="qr"></div>
+					<p class="qr-hint" data-i18n="qrHint">Scanne ce QR code avec l'appareil photo d'un autre appareil.</p>
+				</div>
+				<input type="text" class="share-input" id="share-url" readonly data-i18n-attr="aria-label:shareAria" aria-label="Lien de partage">
+				<div class="menu-grid">
+					<button type="button" class="menu-item" id="copy-link-btn" data-i18n="copyLink">🔗 Copier le lien</button>
+					<button type="button" class="menu-item" id="share-native-btn" hidden data-i18n="shareNative">📤 Partager…</button>
+					<button type="button" class="menu-item" id="download-btn" data-i18n="downloadFile">💾 Télécharger un fichier</button>
+				</div>
+			</section>
+
+			<section id="ppanel-restore" role="tabpanel" aria-labelledby="ptab-restore" hidden>
+				<label class="field" for="restore-input" data-i18n="pasteLabel">Coller un lien ou un code</label>
+				<input type="text" class="share-input" id="restore-input" data-i18n-attr="placeholder:pastePlaceholder" placeholder="https://…#c=…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+				<button type="button" class="btn primary wide" id="restore-btn" data-i18n="restoreBtn">Restaurer</button>
+				<p class="or" data-i18n="or">ou</p>
+				<label class="menu-item" for="import-file" data-i18n="chooseFile">📂 Choisir un fichier</label>
+				<input type="file" id="import-file" accept=".json,application/json" hidden>
+				<p class="form-error" id="restore-error" role="alert" hidden></p>
+				<p class="hint" data-i18n="restoreHint">Astuce : pour utiliser un QR code, scanne-le avec l'appareil photo de ce téléphone.</p>
+			</section>
 		</div>
-	</footer>
+	</dialog>
+
+	<dialog id="dialog" class="dialog" aria-labelledby="dialog-title">
+		<div class="dialog-content">
+			<h2 id="dialog-title">Titre</h2>
+			<div id="dialog-message" class="dialog-message"></div>
+			<div class="dialog-buttons">
+				<button type="button" id="dialog-cancel-btn" class="btn">Annuler</button>
+				<button type="button" id="dialog-extra-btn" class="btn primary" hidden></button>
+				<button type="button" id="dialog-confirm-btn" class="btn primary">OK</button>
+			</div>
+		</div>
+	</dialog>
+
+	<dialog id="viewer" class="viewer" data-i18n-attr="aria-label:imageViewer" aria-label="Visionneuse d'images">
+		<div class="viewer-top">
+			<span id="viewer-count" class="viewer-count"></span>
+			<button type="button" class="icon-btn on-dark" id="viewer-close" data-i18n-attr="aria-label:close" aria-label="Fermer">✕</button>
+		</div>
+		<div class="viewer-stage" id="viewer-stage">
+			<img id="viewer-img" alt="">
+		</div>
+		<button type="button" class="viewer-nav prev" id="viewer-prev" data-i18n-attr="aria-label:prevImage" aria-label="Image précédente">‹</button>
+		<button type="button" class="viewer-nav next" id="viewer-next" data-i18n-attr="aria-label:nextImage" aria-label="Image suivante">›</button>
+		<div class="viewer-bottom">
+			<div class="viewer-caption">
+				<strong id="viewer-title"></strong>
+				<span id="viewer-desc"></span>
+			</div>
+			<button type="button" class="btn primary viewer-check" id="viewer-check" aria-pressed="false" hidden>Marquer comme trouvé</button>
+		</div>
+	</dialog>
+
+	<script src="i18n.js"></script>
+	<script src="data/fr.js"></script>
+	<script src="data/en.js"></script>
+	<script src="qr.js"></script>
+	<script src="app.js"></script>
 </body>
 </html>

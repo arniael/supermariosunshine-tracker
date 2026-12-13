@@ -1,0 +1,15 @@
+{
+	"name": "Super Mario Sunshine Tracker",
+	"short_name": "Sunshine Tracker",
+	"description": "Suivi des 240 pièces bleues et des 120 soleils de Super Mario Sunshine.",
+	"lang": "fr",
+	"start_url": "./",
+	"scope": "./",
+	"display": "standalone",
+	"orientation": "any",
+	"background_color": "#0d1b2a",
+	"theme_color": "#0077b6",
+	"icons": [
+		{ "src": "images/favicon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+	]
+}
