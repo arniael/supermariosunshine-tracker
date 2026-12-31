@@ -2,7 +2,7 @@
 	'use strict';
 
 	const APP_VERSION = '2.5';
-	const IMG_EXT = 'jpg';
+	const IMG_EXT = 'webp';
 	const IMG_CACHE = 'sst-images-v1';
 	const LANGS = ['fr', 'en'];
 	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -51,7 +51,6 @@
 		return s.replace(/\bTous\b/g, 'All').replace(/\bsauf le\b/g, 'except').replace(/\bsauf\b/g, 'except')
 			.replace(/\bavec\b/g, 'with').replace(/ et /g, ' and ').replace(/ à /g, ' to ').replace(/ ou /g, ' or ');
 	}
-
 
 	const GAME = window.SST_DATA || { blueCoins: [], shines: [] };
 	const EN = window.SST_EN || { zones: {}, maps: {}, items: {} };
@@ -184,7 +183,7 @@
 		cancel.onclick = () => dlg.close();
 		openModal(dlg);
 		$('#dialog-message').closest('.dialog-content').scrollTop = 0;
-	}.
+	}
 	for (const d of $$('dialog.dialog')) d.addEventListener('click', e => { if (e.target === d) d.close(); });
 
 	function renderItem(k, z, it, idx, quickEls) {
@@ -475,7 +474,7 @@
 			ref.el.scrollIntoView({ block: 'center', behavior: scrollBehavior() });
 			flash(ref.el);
 		});
-		if (updateHash) { try { history.replaceState(null, '', '#' + ref.el.id); } catch (e) { /* file:// */ } }
+		if (updateHash) { try { history.replaceState(null, '', '#' + ref.el.id); } catch (e) { } }
 		return true;
 	}
 
@@ -694,7 +693,7 @@
 		const legacy = /[?&](b|s|save)=/.test(location.search), modern = /^#c=/.test(location.hash);
 		if (!legacy && !modern) return false;
 		const payload = parseShared(location.href);
-		try { history.replaceState(null, '', location.pathname); } catch (e) { /* file:// */ }
+		try { history.replaceState(null, '', location.pathname); } catch (e) { }
 		if (!payload) showDialog({ title: t('errorTitle'), html: `<p>${t('linkInvalid')}</p>` });
 		else askImport(payload);
 		return true;
@@ -768,7 +767,7 @@
 		const btn = $('#share-native-btn');
 		btn.hidden = false;
 		btn.addEventListener('click', () => {
-			navigator.share({ title: t('title'), text: t('shareText'), url: $('#share-url').value }).then(markBackedUp).catch(() => { /* annulé */ });
+			navigator.share({ title: t('title'), text: t('shareText'), url: $('#share-url').value }).then(markBackedUp).catch(() => { });
 		});
 	}
 
@@ -964,6 +963,6 @@
 	}
 
 	if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-		navigator.serviceWorker.register('sw.js').catch(() => { /* hors-ligne indisponible, sans gravité */ });
+		navigator.serviceWorker.register('sw.js').catch(() => { });
 	}
 })();
