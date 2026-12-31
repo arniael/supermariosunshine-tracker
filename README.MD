@@ -3,7 +3,7 @@
 
 Ce projet a été conçu pour offrir une interface claire et visuelle, palliant l'absence de suivi détaillé dans le jeu original.
 
-Une version en ligne, hébergée par Github Pages, est disponible sur [sunshine-tracker.arniael.eu](https://sunshine-tracker.arniael.eu).
+Une version en ligne, hébergée par Github Pages, est disponible sur [sunshine-tracker.project.arniael.eu](https://sunshine-tracker.project.arniael.eu).
 
 ---
 
@@ -48,7 +48,8 @@ Les modifications sont disponibles dans le fichier ["VERSION.MD"](https://github
 
 ## 👩‍💻 À propos de l'auteure
 
-Je suis **Arniael**. Cet outil a été développé après avoir regardé [Edward](https://www.youtube.com/@edwardretrodecouverte) en [stream](https://www.twitch.tv/edward_retrodecouverte) essayer de faire les 120 soleils, afin d'avoir un outil permettant de suivre sa progression des 240 pièces bleues ainsi que des 120 soleils dans Super Mario Sunshine, puisque le jeu ne le permet pas aussi précisément et qu'aucun tracker existant (à ma connaissance) et en français n'existe dans cette forme incluant screenshots et aide textuelle. 
+Je suis **Arniael**. Cet outil a été développé après avoir regardé [Edward](https://www.youtube.com/@edwardretrodecouverte) en [stream](https://www.twitch.tv/edward_retrodecouverte) essayer de faire les 120 soleils, afin d'avoir un outil permettant de suivre sa progression des 240 pièces bleues ainsi que des 120 soleils dans Super Mario Sunshine, puisque le jeu ne le permet pas aussi précisément et qu'aucun tracker existant (à ma connaissance) et en français n'existe dans cette forme incluant screenshots et aide textuelle.
+A l'origine, ce projet ne devait pas vraiment être publié, puisque je ne suis pas dev à l'origine. C'était juste un petit projet pour moi, pour m'aider dans la progression de Mario Sunshine.
 
 ---
 
