@@ -2,7 +2,7 @@
 	'use strict';
 
 	const APP_VERSION = '2.5';
-	const IMG_EXT = 'webp';
+	const IMG_EXT = 'jpg';
 	const IMG_CACHE = 'sst-images-v1';
 	const LANGS = ['fr', 'en'];
 	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
